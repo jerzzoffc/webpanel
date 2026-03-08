@@ -1,0 +1,364 @@
+"use client"
+import { Code2, Palette, Zap, Users, Award, Globe, Lightbulb, Target, Briefcase, Rocket, Sparkles, Trophy, Star, Map, Workflow, Compass, Shield, Heart, GitBranch, Cpu, Eye, Send, MessageCircle } from "lucide-react"
+import { ScrollAnimator } from "./scroll-animator"
+import Image from "next/image"
+import { useEffect, useState, useRef } from "react"
+
+export default function About() {
+  const [displayedText, setDisplayedText] = useState("")
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [showCursor, setShowCursor] = useState(true)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  // Auto play video when component mounts
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch(error => {
+        console.log("Video autoplay failed:", error)
+      })
+    }
+  }, [])
+
+  const fullText = "A passionate web developer with 3+ years of experience transforming ideas into stunning, high-performance digital experiences. Combining technical expertise with design thinking to create meaningful solutions."
+
+  const experiences = [
+    {
+      icon: Briefcase,
+      title: "Web Developer Developer",
+      company: "TCCI | VX.",
+      period: "2023 - Present",
+      description:
+        "I started learning to make websites in 2023 and I made a website with a simple system, not complicated, responsive interactive UI/UX, etc. Maybe that's all.",
+      color: "border-l-primary",
+    },
+    {
+      icon: Code2,
+      title: "Full Stack Developer",
+      company: "NOT COMPANY",
+      period: "2024 - 2025",
+      description: "Developed 15+ client projects, optimized performance, and improved user experience metrics by 40%.",
+      color: "border-l-accent",
+    },
+    {
+      icon: Palette,
+      title: "UI/UX Designer",
+      company: "Design Studio",
+      period: "2023 - 2025",
+      description:
+        "Created design systems, prototypes, and visual guidelines for multiple brand identities and platforms.",
+      color: "border-l-primary",
+    },
+  ]
+
+  const achievements = [
+    { icon: Trophy, label: "5+ Awards", value: "Won", decorator: Sparkles },
+    { icon: Rocket, label: "100+ Projects", value: "Delivered", decorator: Zap },
+    { icon: Heart, label: "100%", value: "Satisfaction", decorator: Star },
+    { icon: Cpu, label: "3+ Years", value: "Experience", decorator: GitBranch },
+  ]
+
+  const values = [
+    { 
+      icon: Lightbulb, 
+      label: "Innovation", 
+      description: "Always exploring new technologies and approaches",
+      decorator: Sparkles
+    },
+    { 
+      icon: Target, 
+      label: "Quality", 
+      description: "Delivering excellence in every project detail",
+      decorator: Shield
+    },
+    { 
+      icon: Users, 
+      label: "Collaboration", 
+      description: "Working seamlessly with teams and clients",
+      decorator: Workflow
+    },
+    { 
+      icon: Globe, 
+      label: "Accessibility", 
+      description: "Creating inclusive digital experiences for all",
+      decorator: Eye
+    },
+  ]
+
+  useEffect(() => {
+    if (currentIndex < fullText.length) {
+      const timer = setTimeout(() => {
+        setDisplayedText(prev => prev + fullText[currentIndex])
+        setCurrentIndex(prev => prev + 1)
+      }, 15)
+
+      return () => clearTimeout(timer)
+    } else {
+      const cursorTimer = setTimeout(() => {
+        setShowCursor(false)
+      }, 1000)
+      return () => clearTimeout(cursorTimer)
+    }
+  }, [currentIndex, fullText])
+
+  useEffect(() => {
+    if (showCursor) {
+      const cursorTimer = setInterval(() => {
+        setShowCursor(prev => !prev)
+      }, 500)
+      return () => clearInterval(cursorTimer)
+    }
+  }, [showCursor])
+
+  return (
+    <section className="min-h-screen flex items-center justify-center pt-24 pb-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <div className="absolute top-20 left-0 w-72 h-72 bg-primary/10 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+      <div
+        className="absolute bottom-20 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-20 animate-pulse"
+        style={{ animationDelay: "2s" }}
+      ></div>
+
+      <div className="max-w-6xl w-full space-y-16 md:space-y-20 relative z-10">
+        <ScrollAnimator className="text-center space-y-4 md:space-y-6">
+          {/* Discord-style Profile Card dengan Banner MP4 */}
+          <div className="discord-profile-card w-full max-w-2xl mx-auto mb-8">
+            {/* Main Container */}
+            <div className="relative bg-background shadow-2xl border border-border/30 rounded-3xl overflow-hidden">
+              {/* Banner Video - dengan border radius bawah */}
+              <div className="relative w-full h-48 md:h-56 overflow-hidden rounded-b-[2rem]">
+                {/* Video element untuk MP4 dengan auto play seperti GIF */}
+                <video
+                  ref={videoRef}
+                  src="https://files.catbox.moe/ltic3q.mp4" // Ganti dengan URL video MP4 yang Anda inginkan
+                  className="w-full h-full object-cover"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  poster="https://files.catbox.moe/vmbvm7.jpg" // Fallback image while video loads
+                >
+                  {/* Fallback jika video tidak bisa diputar */}
+                  <Image
+                    src="https://files.catbox.moe/vmbvm7.jpg"
+                    alt="Profile Banner Fallback"
+                    width={600}
+                    height={224}
+                    className="w-full h-full object-cover"
+                  />
+                </video>
+                
+                {/* Overlay gradient untuk estetika */}
+                <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent pointer-events-none"></div>
+                
+                {/* Decorative elements */}
+                <div className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full animate-pulse opacity-50"></div>
+                <div className="absolute bottom-2 left-2 w-2 h-2 bg-accent rounded-full animate-pulse opacity-50" style={{ animationDelay: "1s" }}></div>
+                
+                {/* Optional: Text overlay */}
+                <div className="absolute bottom-4 left-4 text-left">
+                  <p className="text-xs text-white/80 bg-black/20 backdrop-blur-sm px-3 py-1 rounded-full">
+                    ✨ About Me
+                  </p>
+                </div>
+              </div>
+
+              {/* Profile Info Section */}
+              <div className="relative px-6 pb-8 pt-2">
+                {/* Avatar - Circular and overlapping Banner */}
+                <div className="flex justify-center -mt-20 mb-4">
+                  <div className="relative">
+                    {/* Circular Avatar */}
+                    <div className="discord-avatar w-32 h-32 md:w-40 md:h-40 rounded-full border-4 md:border-6 border-background shadow-2xl overflow-hidden bg-background">
+                      <Image
+                        src="https://files.catbox.moe/r7sxqj.jpg"
+                        alt="Shenira6core 🧸"
+                        width={160}
+                        height={160}
+                        className="w-full h-full object-cover"
+                        priority
+                      />
+                    </div>
+                    
+                    {/* Instagram-style Blue Checkmark Verification Badge */}
+                    <div className="absolute bottom-1 right-1 bg-blue-500 rounded-full p-1.5 border-2 border-background shadow-lg">
+                      <svg 
+                        className="w-4 h-4 md:w-5 md:h-5 text-white" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        viewBox="0 0 24 24"
+                        strokeWidth="3"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Username and Title - Below Avatar */}
+                <div className="text-center space-y-2">
+                  <h2 className="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
+                    "Shenira6core"
+                  </h2>
+                  <p className="text-sm md:text-base text-foreground/80 font-medium">
+                    Web Developer & Designer
+                  </p>
+                </div>
+
+                {/* Description */}
+                <p className="mt-6 text-sm md:text-base text-foreground/70 leading-relaxed text-center max-w-sm mx-auto">
+                  Passionate about creating meaningful digital experiences
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Typewriter effect title */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
+            About Me
+          </h1>
+          
+          <div className="min-h-[120px] flex items-center justify-center">
+            <p className="text-base sm:text-lg text-foreground/70 max-w-3xl mx-auto leading-relaxed text-center">
+              {displayedText}
+              {showCursor && (
+                <span className="inline-block w-2 h-5 bg-primary ml-1 animate-pulse align-middle"></span>
+              )}
+            </p>
+          </div>
+        </ScrollAnimator>
+
+        <ScrollAnimator>
+          <div className="relative p-6 md:p-8 rounded-2xl bg-card/50 border border-border/50 hover:border-primary/50 transition-all duration-300 group overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-1 md:w-1.5 bg-gradient-to-b from-primary via-accent to-primary"></div>
+
+            <blockquote className="ml-4 md:ml-6 space-y-4">
+              <div className="text-4xl md:text-5xl text-primary/30 leading-none">"</div>
+              <p className="text-lg md:text-xl text-foreground italic leading-relaxed">
+                Great design is not just about how it looks, but how it makes people feel and interact with technology.
+                I create solutions that inspire, engage, and empower people to achieve their goals through thoughtfully
+                crafted digital experiences.
+              </p>
+              <div className="space-y-1">
+                <div className="text-base md:text-lg font-bold text-primary"></div>
+                <div className="text-sm text-foreground/60 flex items-center gap-2">
+                  <Target size={14} />
+                  Web Developer & Designer
+                </div>
+              </div>
+            </blockquote>
+          </div>
+        </ScrollAnimator>
+
+        <div>
+          <ScrollAnimator className="text-center mb-10 md:mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground flex items-center justify-center gap-3">
+              <Sparkles size={32} className="text-primary" />
+              Achievements & Impact
+              <Zap size={32} className="text-accent" />
+            </h2>
+          </ScrollAnimator>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            {achievements.map((achievement, index) => {
+              const Icon = achievement.icon
+              const Decorator = achievement.decorator
+              return (
+                <ScrollAnimator key={index} delay={index * 50}>
+                  <div className="p-6 rounded-2xl bg-card/50 border border-border/50 hover:border-primary/50 transition-all duration-300 hover:shadow-lg text-center space-y-3 group cursor-pointer relative overflow-hidden">
+                    <div className="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity duration-300">
+                      <Decorator size={80} />
+                    </div>
+                    <div className="relative z-10">
+                      <div className="relative flex justify-center mb-3">
+                        <Icon size={32} className="text-primary group-hover:scale-110 transition-transform" />
+                        <Decorator size={16} className="absolute -top-1 -right-1 text-accent animate-pulse" />
+                      </div>
+                      <p className="text-lg md:text-2xl font-bold text-primary">{achievement.value}</p>
+                      <p className="text-xs md:text-sm text-foreground/60">{achievement.label}</p>
+                    </div>
+                  </div>
+                </ScrollAnimator>
+              )
+            })}
+          </div>
+        </div>
+
+        <div>
+          <ScrollAnimator className="text-center mb-10 md:mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground flex items-center justify-center gap-3">
+              <Map size={32} className="text-primary" />
+              Professional Journey
+              <Workflow size={32} className="text-accent" />
+            </h2>
+          </ScrollAnimator>
+          <div className="space-y-4 md:space-y-6">
+            {experiences.map((exp, idx) => {
+              const ExpIcon = exp.icon
+              return (
+                <ScrollAnimator key={idx} delay={idx * 100}>
+                  <div
+                    className={`p-6 md:p-8 rounded-2xl bg-card/50 border border-border/50 hover:border-primary/50 transition-all duration-300 hover:scale-105 ${exp.color} border-l-4 space-y-3 group cursor-pointer relative overflow-hidden`}
+                  >
+                    <div className="absolute inset-0 opacity-[0.02] group-hover:opacity-[0.03] transition-opacity duration-300">
+                      <Briefcase size={120} className="absolute right-4 top-4" />
+                    </div>
+                    <div className="flex items-start justify-between gap-4 relative z-10">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                            <ExpIcon size={20} className="text-primary" />
+                          </div>
+                          <h3 className="text-lg md:text-xl font-bold text-foreground">{exp.title}</h3>
+                        </div>
+                        <p className="text-primary font-semibold text-sm md:text-base mb-1">{exp.company}</p>
+                        <p className="text-foreground/60 text-sm md:text-base leading-relaxed">{exp.description}</p>
+                      </div>
+                      <div className="text-xs md:text-sm text-foreground/60 whitespace-nowrap font-medium">
+                        {exp.period}
+                      </div>
+                    </div>
+                  </div>
+                </ScrollAnimator>
+              )
+            })}
+          </div>
+        </div>
+
+        <div>
+          <ScrollAnimator className="text-center mb-10 md:mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground flex items-center justify-center gap-3">
+              <Compass size={32} className="text-primary" />
+              Core Values
+              <Shield size={32} className="text-accent" />
+            </h2>
+          </ScrollAnimator>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            {values.map((value, idx) => {
+              const ValueIcon = value.icon
+              const Decorator = value.decorator
+              return (
+                <ScrollAnimator key={idx} delay={idx * 60}>
+                  <div className="p-6 rounded-xl bg-card/50 border border-border/50 hover:border-primary/50 transition-all duration-300 hover:scale-105 space-y-3 group cursor-pointer relative overflow-hidden">
+                    <div className="absolute -right-2 -bottom-2 opacity-5 group-hover:opacity-10 transition-opacity duration-300">
+                      <Decorator size={60} />
+                    </div>
+                    <div className="relative z-10">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-accent transition-all duration-300">
+                          <ValueIcon size={24} className="text-primary group-hover:text-white transition-colors" />
+                        </div>
+                        <Decorator size={20} className="text-accent animate-pulse" />
+                      </div>
+                      <h4 className="font-bold text-foreground group-hover:text-primary transition-colors">
+                        {value.label}
+                      </h4>
+                      <p className="text-sm text-foreground/60">{value.description}</p>
+                    </div>
+                  </div>
+                </ScrollAnimator>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
